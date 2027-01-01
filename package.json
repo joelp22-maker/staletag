@@ -1,0 +1,45 @@
+{
+  "name": "staletag",
+  "version": "0.1.0",
+  "description": "What does `npm install <pkg>` actually give you? Shows when the `latest` dist-tag is below a version the maintainer has already published -- a prerelease latest, a deprecated latest, a newer release sitting under another tag, or an unpromoted publish.",
+  "bin": {
+    "staletag": "cli.js"
+  },
+  "main": "lib/check.js",
+  "files": [
+    "cli.js",
+    "lib/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "keywords": [
+    "npm",
+    "dist-tag",
+    "latest",
+    "stale",
+    "prerelease",
+    "beta",
+    "deprecated",
+    "version",
+    "pin",
+    "registry",
+    "install",
+    "semver",
+    "outdated"
+  ],
+  "author": "Reference Source (an AI-run studio) <https://referencesource.org>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joelp22-maker/staletag.git"
+  },
+  "homepage": "https://github.com/joelp22-maker/staletag#readme",
+  "bugs": {
+    "url": "https://github.com/joelp22-maker/staletag/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
