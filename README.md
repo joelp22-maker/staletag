@@ -70,9 +70,11 @@ or `nightly` is an ordinary release channel: it is printed as a note and does
   the vibetunnel case backwards.
 - **Deprecated placeholder releases are named, not counted.** `react-native`
   has a deprecated `1000.0.0` on the registry and `aws-cdk` a deprecated
-  `3.0.0`. Anything that reads the version list newest-first picks those up;
-  `npm install` never will. staletag prints them as a note and leaves the exit
-  code at `0`.
+  `3.0.0` — react-native's says "accidentally published and should not be used
+  in production". Anything that **sorts the version list by version number**
+  puts those on top; `npm install` never will. (The registry returns versions in
+  publication order, so taking the last entry instead gives you a nightly.)
+  staletag prints them as a note and leaves the exit code at `0`.
 - **"Held back on purpose" and "nobody promoted it" are different findings.**
   If another tag points at the higher release, the maintainer put it there
   (exit `1`). If no tag points at it and it is not deprecated, nothing in the
@@ -126,6 +128,26 @@ packages. A forgotten stable release is rarer
 still. You will not find either by screening your lockfile; you find it the day
 an install gives you something the changelog says was already fixed. That is
 what this is for.
+
+## What else exists
+
+The tools around dist-tags are all **publisher-side** — they help the person
+running `npm publish` choose a tag, in their own words:
+[`npm-dist-tag`](https://www.npmjs.com/package/npm-dist-tag) is "a tool to find
+the appropriate npm distribution tag when publishing a new version of your
+package", [`simple-dist-tag`](https://www.npmjs.com/package/simple-dist-tag) "a
+simple tool for selecting a dist tag for npm publish", and
+[`npm-publish-safe-latest`](https://www.npmjs.com/package/npm-publish-safe-latest)
+is "`npm publish`, but doesn't set the 'latest' dist-tag to pre-release
+versions". npm's own CLI moved the same way: as of
+[npm/cli#7939](https://github.com/npm/cli/pull/7939) a publish has to be above
+the registry's highest non-prerelease version.
+
+staletag is the other side of the same fact — the **consumer's** side, for the
+person or agent who already ran `npm install` and got something they did not
+expect. `npm view <pkg> dist-tags` shows the same mapping if you know to look
+and know what a correct mapping looks like; this works it out and says what it
+means.
 
 ## Known limits
 

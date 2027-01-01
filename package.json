@@ -1,6 +1,6 @@
 {
   "name": "staletag",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "What does `npm install <pkg>` actually give you? Shows when the `latest` dist-tag is below a version the maintainer has already published -- a prerelease latest, a deprecated latest, a newer release sitting under another tag, or an unpromoted publish.",
   "bin": {
     "staletag": "cli.js"
@@ -9,7 +9,8 @@
   "files": [
     "cli.js",
     "lib/",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "test": "node test/run.js"
